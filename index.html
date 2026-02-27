@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day – Kaye & Co</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+
+  .card {
+    width: 600px;
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+    background: #0d0a08;
+    border: 1px solid rgba(212,175,110,0.3);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(180,130,70,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(212,175,110,0.10) 0%, transparent 55%);
+  }
+
+  .line-top {
+    position: absolute;
+    top: 32px; left: 32px; right: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,110,0.7), transparent);
+    animation: fadeIn 1.2s ease forwards;
+  }
+  .line-bottom {
+    position: absolute;
+    bottom: 32px; left: 32px; right: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,110,0.7), transparent);
+    animation: fadeIn 1.2s ease 0.2s both;
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+    text-align: center;
+  }
+
+  .date-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(212,175,110,0.8);
+    margin-bottom: 28px;
+    animation: slideUp 0.9s ease 0.3s both;
+  }
+
+  .symbol {
+    font-size: 36px;
+    margin-bottom: 20px;
+    animation: slideUp 0.9s ease 0.45s both;
+    filter: drop-shadow(0 0 12px rgba(212,175,110,0.5));
+    color: #d4af6e;
+  }
+
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: #f5ede0;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: slideUp 0.9s ease 0.6s both;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: #d4af6e;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(212,175,110,0.6);
+    margin: 22px auto;
+    animation: expand 0.9s ease 0.8s both;
+  }
+
+  .body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,237,224,0.75);
+    line-height: 1.75;
+    max-width: 420px;
+    animation: slideUp 0.9s ease 1s both;
+  }
+
+  .teams {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: slideUp 0.9s ease 1.1s both;
+  }
+
+  .team-tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(212,175,110,0.9);
+    border: 1px solid rgba(212,175,110,0.3);
+    padding: 6px 14px;
+  }
+
+  .brand {
+    position: absolute;
+    bottom: 50px;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(212,175,110,0.5);
+    animation: slideUp 0.9s ease 1.3s both;
+  }
+
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  @keyframes slideUp { from { opacity:0; transform: translateY(20px) } to { opacity:1; transform: translateY(0) } }
+  @keyframes expand { from { width:0; opacity:0 } to { width:40px; opacity:1 } }
+
+  .caption-box, .script-box {
+    width: 600px;
+    background: #141414;
+    border: 1px solid rgba(212,175,110,0.2);
+    padding: 32px 36px;
+  }
+
+  .caption-box h3, .script-box h3 {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(212,175,110,0.7);
+    margin-bottom: 16px;
+  }
+
+  .caption-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,237,224,0.8);
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .scene { margin-bottom: 20px; }
+
+  .scene-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(212,175,110,0.5);
+    margin-bottom: 6px;
+  }
+
+  .scene-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: rgba(245,237,224,0.85);
+    line-height: 1.75;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="line-top"></div>
+  <div class="line-bottom"></div>
+  <div class="inner">
+    <div class="date-label">8 March · International Women's Day</div>
+    <div class="symbol">♀</div>
+    <div class="headline">Behind Every<br><em>Great Home,</em><br>Great Women.</div>
+    <div class="divider"></div>
+    <div class="body-text">To the women who keep our world running — our Office Manager, our HR team, and every woman in our admin family. You are the heart of Kaye & Co.</div>
+    <div class="teams">
+      <div class="team-tag">Office Management</div>
+      <div class="team-tag">Human Resources</div>
+      <div class="team-tag">Administration</div>
+    </div>
+    <div class="brand">Kaye & Co · Be My Guest Holiday Homes</div>
+  </div>
+</div>
+
+<div class="caption-box">
+  <h3>📱 Social Media Caption</h3>
+  <p>Happy International Women's Day! 🌹
+
+Behind every beautiful home and seamless experience at Kaye & Co and Be My Guest Holiday Homes, there are remarkable women making it all happen.
+
+To our Office Manager, our HR team, and our incredible Admin ladies — thank you for your dedication, strength, and grace every single day. You don't just hold the office together, you make it shine. ✨
+
+Today and every day, we celebrate YOU. 💛
+
+#InternationalWomensDay #WomensDay2026 #KayeAndCo #BeMyGuestHolidayHomes #WomenInRealEstate #March8 #HerDay</p>
+</div>
+
+<div class="script-box">
+  <h3>🎬 30-Second Video Script</h3>
+
+  <div class="scene">
+    <div class="scene-label">0–5s · Opening (office or property visuals, soft music)</div>
+    <div class="scene-text">Warm, elegant shots of the office and holiday homes. Music fades in gently.</div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-label">5–15s · Text on screen / Voiceover</div>
+    <div class="scene-text">"Every great home has a story. And behind every story at Kaye & Co… is an extraordinary woman."</div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-label">15–25s · Team moments (clips or name cards)</div>
+    <div class="scene-text">Quick cuts of the Office Manager, HR, and Admin team — smiling, working, laughing. Names or titles appear on screen with a golden fade.</div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-label">25–30s · Closing card</div>
+    <div class="scene-text">"Happy International Women's Day. To the women who make us who we are — thank you."
+[Kaye & Co + Be My Guest logos appear]</div>
+  </div>
+</div>
+
+</body>
+</html>
